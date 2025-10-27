@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import ARKit
 
 @main
 struct fragmentlogicApp: App {
@@ -28,10 +29,14 @@ struct fragmentlogicApp: App {
                 .onAppear {
                     print("ImmersiveSpace: ImmersiveView appeared.")
                     appModel.immersiveSpaceState = .open
+                    Task {
+                        await appModel.startARSession()
+                    }
                 }
                 .onDisappear {
                     print("ImmersiveSpace: ImmersiveView disappeared.")
                     appModel.immersiveSpaceState = .closed
+                    appModel.stopARSession()
                 }
         }
         .immersionStyle(selection: .constant(.full), in: .full)

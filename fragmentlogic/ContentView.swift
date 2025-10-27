@@ -25,11 +25,12 @@ struct ContentView: View {
             ToggleImmersiveSpaceButton()
                 .padding()
 
-            Button("Add Plane (Simulator Debug)") {
-                appModel.shouldAddPlane = true
-                print("ContentView: 'Add Plane' button tapped. shouldAddPlane set to true.")
+            Button("Spawn Plane (Window UI)") {
+                Task { await appModel.spawnPlaneFromCameraRaycast() }
             }
             .padding()
+            .disabled(appModel.immersiveSpaceState != .open) // Only enable if immersive space is open
+
         }
         .padding()
         .onAppear {
